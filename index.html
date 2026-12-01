@@ -3,23 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>시후 클래스</title>
+    <title>김시후 포트폴리오</title>
     <style>
         * { box-sizing: border-box; }
         body {
             margin: 0;
-            padding: 40px 5%;
-            font-family: Arial, sans-serif;
-            color: #171717;
+            padding: 70px 9.1% 60px;
+            color: #111;
+            background: #fff;
+            font-family: "Noto Sans KR", Arial, sans-serif;
+            font-weight: 400;
         }
-        .portfolio-image {
-            display: block;
-            width: 100%;
-            height: auto;
+        .intro-header { text-align: center; }
+        .designer {
+            margin: 0 0 34px;
+            color: #d0d0d0;
+            font-size: 13px;
+            line-height: 1.2;
         }
+        .main-title {
+            margin: 0;
+            font-size: clamp(64px, 6.4vw, 112px);
+            line-height: 1.1;
+            font-weight: 400;
+            letter-spacing: -0.045em;
+        }
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1.15fr 0.8fr;
+            column-gap: 5.2%;
+            margin-top: 150px;
+            align-items: start;
+        }
+        .intro-copy { padding-top: 22px; }
+        .intro-copy h2 {
+            margin: 0 0 72px;
+            font-size: clamp(22px, 2vw, 34px);
+            line-height: 1.25;
+            font-weight: 400;
+            letter-spacing: -0.045em;
+        }
+        .intro-copy p {
+            margin: 0 0 22px;
+            color: #666;
+            font-size: 17px;
+            line-height: 1.45;
+            letter-spacing: -0.035em;
+        }
+        .profile-details { display: grid; gap: 34px; }
+        .detail-row {
+            display: grid;
+            grid-template-columns: 125px minmax(0, 1fr);
+            column-gap: 18px;
+            align-items: start;
+        }
+        .detail-row h3, .skills-block h3 {
+            margin: 0;
+            font-size: 25px;
+            line-height: 1.3;
+            font-weight: 400;
+        }
+        .detail-row p, .skills-block p {
+            margin: 0;
+            color: #555;
+            font-size: 21px;
+            line-height: 1.35;
+        }
+        .education-info { display: grid; grid-template-columns: 135px 1fr; gap: 18px; }
+        .skills-column { display: grid; gap: 56px; }
+        .skills-block h3 { margin-bottom: 22px; }
+        .skills-block p + p { margin-top: 24px; }
         .links {
-            width: calc(100% - 5.8%);
-            margin: 48px 0 0 5.8%;
+            width: 100%;
+            margin: 150px 0 0;
         }
         .links-heading {
             margin: 0 0 22px;
@@ -74,45 +130,121 @@
             text-decoration: none;
             transition: color 0.2s ease;
         }
-        @media (max-width: 700px) {
-            body { padding: 24px 5%; }
-            .links { width: 100%; margin: 36px 0 0; }
+        @media (max-width: 1000px) {
+            body { padding: 48px 6%; }
+            .profile-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 54px 6%;
+                margin-top: 110px;
+            }
+            .intro-copy { grid-column: 1 / -1; }
+            .intro-copy h2 { margin-bottom: 34px; }
+            .intro-copy p { max-width: 720px; }
+            .links { margin-top: 110px; }
+        }
+        @media (max-width: 600px) {
+            body { padding: 32px 6% 44px; }
+            .designer { margin-bottom: 26px; font-size: 11px; }
+            .main-title { font-size: 17vw; }
+            .profile-grid {
+                grid-template-columns: 1fr;
+                gap: 38px;
+                margin-top: 76px;
+            }
+            .intro-copy { grid-column: auto; padding-top: 0; }
+            .intro-copy h2 { margin-bottom: 30px; font-size: 25px; }
+            .intro-copy p { margin-bottom: 18px; font-size: 14px; }
+            .detail-row { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
+            .detail-row h3, .skills-block h3 { font-size: 20px; }
+            .detail-row p, .skills-block p { font-size: 16px; }
+            .education-info { grid-template-columns: 112px 1fr; gap: 12px; }
+            .profile-details { gap: 26px; }
+            .skills-column { grid-template-columns: 1fr 1fr; gap: 22px; }
+            .skills-block h3 { margin-bottom: 14px; }
+            .skills-block p + p { margin-top: 16px; }
+            .links { margin-top: 76px; }
             .project-grid { grid-template-columns: 1fr; gap: 32px; }
             .project-title { font-size: 16px; }
         }
     </style>
 </head>
 <body>
-    <img class="portfolio-image" src="portfolio.png" alt="김시후 포트폴리오 소개">
+    <header class="intro-header">
+        <p class="designer">Design by<br>Kim Si Hoo</p>
+        <h1 class="main-title">Portfolio</h1>
+    </header>
 
-    <section class="links" aria-label="포트폴리오 프로젝트">
-        <h2 class="links-heading">포트폴리오 프로젝트</h2>
+    <main>
+        <section class="profile-grid" aria-label="프로필 소개">
+            <div class="intro-copy">
+                <h2>일상의 작은 차이를 새로운<br>시각으로 바라보는 김시후입니다</h2>
+                <p>평소 익숙한 것들 속에서도 새로운 모습을 발견하는 것을 좋아합니다.</p>
+                <p>작은 차이와 변화에 관심을 가지고, 이를 다양한 시각으로<br>바라보며 디자인에 대한 생각을 넓혀가고 있습니다.</p>
+                <p>작업을 할 때는 단순히 보기 좋은 디자인을 만드는 것보다,<br>그 안에 담긴 의미와 전달하고자 하는 내용을 중요하게 생각합니다.</p>
+            </div>
 
-        <div class="project-grid">
-            <article class="project-card">
-                <a class="project-thumbnail" href="lxhausys/" aria-label="LX하우시스 웹사이트 리뉴얼 보기">
-                    <img src="LX.png" alt="LX하우시스 웹사이트 리뉴얼 썸네일">
-                </a>
-                <div class="project-info">
-                    <span class="project-category">웹사이트 리뉴얼</span>
-                    <a class="project-title" href="lxhausys/">LX하우시스 웹사이트 리뉴얼</a>
+            <div class="profile-details">
+                <div class="detail-row">
+                    <h3>About</h3>
+                    <p>김시후 / Kim Si Hoo</p>
                 </div>
-            </article>
-
-            <article class="project-card">
-                <a class="project-thumbnail" href="alissa.html" aria-label="알리사 상세페이지 포트폴리오 보기">
-                    <img src="alissa.png" alt="알리사 상세페이지 포트폴리오 썸네일">
-                </a>
-                <div class="project-info">
-                    <span class="project-category">제품 상세페이지</span>
-                    <a class="project-title" href="alissa.html">알리사 상세페이지 포트폴리오</a>
-                    <div class="project-links">
-                        <a href="alissa.html">상세페이지 보기</a>
-                        <a href="https://www.figma.com/design/q4SMCLQ6EobMF4yUNlyCbD/%EA%B9%80%EC%8B%9C%ED%9B%84-%EC%95%8C%EB%A6%AC%EC%82%AC%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4?node-id=0-1&p=f&t=ej8z8exZ7IozaiBK-0" target="_blank" rel="noopener noreferrer">피그마 디자인 보기</a>
+                <div class="detail-row">
+                    <h3>Date of Birth</h3>
+                    <p>2008.12.19</p>
+                </div>
+                <div class="detail-row">
+                    <h3>Email</h3>
+                    <p>ksihoo08@gmail.com</p>
+                </div>
+                <div class="detail-row">
+                    <h3>Education</h3>
+                    <div class="education-info">
+                        <p>2024. 03. ~<br>2027. 02.</p>
+                        <p>경민IT고등학교<br>디자인과</p>
                     </div>
                 </div>
-            </article>
-        </div>
-    </section>
+            </div>
+
+            <div class="skills-column">
+                <section class="skills-block">
+                    <h3>Skills</h3>
+                    <p>Photoshop, illustrator,<br>Figma, Indesign</p>
+                </section>
+                <section class="skills-block">
+                    <h3>Certificate</h3>
+                    <p>일러스트(GTQ) 2급</p>
+                    <p>컴퓨터그래픽기능사</p>
+                </section>
+            </div>
+        </section>
+
+        <section class="links" aria-label="포트폴리오 프로젝트">
+            <h2 class="links-heading">포트폴리오 프로젝트</h2>
+            <div class="project-grid">
+                <article class="project-card">
+                    <a class="project-thumbnail" href="lxhausys/" aria-label="LX하우시스 웹사이트 리뉴얼 보기">
+                        <img src="LX.png" alt="LX하우시스 웹사이트 리뉴얼 썸네일">
+                    </a>
+                    <div class="project-info">
+                        <span class="project-category">웹사이트 리뉴얼</span>
+                        <a class="project-title" href="lxhausys/">LX하우시스 웹사이트 리뉴얼</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <a class="project-thumbnail" href="alissa.html" aria-label="알리사 상세페이지 포트폴리오 보기">
+                        <img src="alissa.png" alt="알리사 상세페이지 포트폴리오 썸네일">
+                    </a>
+                    <div class="project-info">
+                        <span class="project-category">제품 상세페이지</span>
+                        <a class="project-title" href="alissa.html">알리사 상세페이지 포트폴리오</a>
+                        <div class="project-links">
+                            <a href="alissa.html">상세페이지 보기</a>
+                            <a href="https://www.figma.com/design/q4SMCLQ6EobMF4yUNlyCbD/%EA%B9%80%EC%8B%9C%ED%9B%84-%EC%95%8C%EB%A6%AC%EC%82%AC%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4?node-id=0-1&p=f&t=ej8z8exZ7IozaiBK-0" target="_blank" rel="noopener noreferrer">피그마 디자인 보기</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
