@@ -69,7 +69,8 @@
             font-size: 21px;
             line-height: 1.35;
         }
-        .education-info { display: grid; grid-template-columns: 135px 1fr; gap: 18px; }
+        .education-info { display: block; }
+        .education-info p + p { margin-top: 8px; }
         .skills-column { display: grid; gap: 56px; }
         .skills-block h3 { margin-bottom: 22px; }
         .skills-block p + p { margin-top: 24px; }
@@ -157,7 +158,6 @@
             .detail-row { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
             .detail-row h3, .skills-block h3 { font-size: 20px; }
             .detail-row p, .skills-block p { font-size: 16px; }
-            .education-info { grid-template-columns: 112px 1fr; gap: 12px; }
             .profile-details { gap: 26px; }
             .skills-column { grid-template-columns: 1fr 1fr; gap: 22px; }
             .skills-block h3 { margin-bottom: 14px; }
