@@ -5,19 +5,104 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>시후 클래스</title>
     <style>
-        body { margin: 0; padding: 40px 5%; font-family: Arial, sans-serif; }
-        .portfolio-image { display: block; width: 100%; height: auto; }
-        .links { margin-top: 48px; }
-        .links p { margin: 12px 0; }
-        .links p:nth-child(2) { margin-top: 36px; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 40px 5%;
+            font-family: Arial, sans-serif;
+            color: #171717;
+        }
+        .portfolio-image {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .links {
+            width: min(760px, calc(100% - 5.8%));
+            margin: 48px 0 0 5.8%;
+        }
+        .links-heading {
+            margin: 0 0 18px;
+            color: #888;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+        }
+        .project {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 20px 4px;
+            border-top: 1px solid #dedede;
+        }
+        .project:last-child { border-bottom: 1px solid #dedede; }
+        .project-info { min-width: 0; }
+        .project-number {
+            display: block;
+            margin-bottom: 7px;
+            color: #999;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+        }
+        .project-title {
+            color: #171717;
+            font-size: 18px;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .project-title:hover, .project-links a:hover { color: #888; }
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            margin-top: 10px;
+        }
+        .project-links a {
+            color: #666;
+            font-size: 13px;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .project-arrow {
+            flex: 0 0 auto;
+            color: #888;
+            font-size: 20px;
+        }
+        @media (max-width: 600px) {
+            body { padding: 24px 5%; }
+            .links { width: 100%; margin: 36px 0 0; }
+            .project { padding: 17px 2px; }
+            .project-title { font-size: 16px; }
+            .project-links a { font-size: 12px; }
+        }
     </style>
 </head>
 <body>
     <img class="portfolio-image" src="portfolio.png" alt="김시후 포트폴리오 소개">
-    <div class="links">
-        <p><a href="lxhausys/">LX하우시스 웹사이트 리뉴얼</a></p>
-        <p><a href="alissa.html">알리사 상세페이지 포트폴리오</a></p>
-        <p><a href="https://www.figma.com/design/q4SMCLQ6EobMF4yUNlyCbD/%EA%B9%80%EC%8B%9C%ED%9B%84-%EC%95%8C%EB%A6%AC%EC%82%AC%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4?node-id=0-1&p=f&t=ej8z8exZ7IozaiBK-0" target="_blank" rel="noopener noreferrer">알리사 포트폴리오 디자인 (Figma)</a></p>
-    </div>
+
+    <section class="links" aria-label="포트폴리오 프로젝트">
+        <h2 class="links-heading">SELECTED WORK</h2>
+
+        <article class="project">
+            <div class="project-info">
+                <span class="project-number">01 / WEB RENEWAL</span>
+                <a class="project-title" href="lxhausys/">LX하우시스 웹사이트 리뉴얼</a>
+            </div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+        </article>
+
+        <article class="project">
+            <div class="project-info">
+                <span class="project-number">02 / PRODUCT DETAIL</span>
+                <span class="project-title">알리사 상세페이지 포트폴리오</span>
+                <div class="project-links">
+                    <a href="alissa.html">상세페이지 보기 ↗</a>
+                    <a href="https://www.figma.com/design/q4SMCLQ6EobMF4yUNlyCbD/%EA%B9%80%EC%8B%9C%ED%9B%84-%EC%95%8C%EB%A6%AC%EC%82%AC%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4?node-id=0-1&p=f&t=ej8z8exZ7IozaiBK-0" target="_blank" rel="noopener noreferrer">Figma 디자인 보기 ↗</a>
+                </div>
+            </div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+        </article>
+    </section>
 </body>
 </html>
